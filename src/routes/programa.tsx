@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef, useState, useCallback } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+  DialogFooter,
+} from "@/components/ui/dialog";
 
 const speakerImages = Object.fromEntries(
   Object.entries(
@@ -125,6 +133,42 @@ const ponentes = [
     role: "Ingeniero Informático, MBA y consultor con más de 20 años de experiencia en transformación digital, gestión de proyectos e implementación de tecnologías para organizaciones públicas y privadas.",
     topic: "«Modelos de Negocio Innovadores»",
     img: speakerImages["Gonzalo Alonso Sánchez Lorenzo.jpeg"],
+  },
+  {
+    name: "Diego Adolfo Romaní Vento",
+    role: "Ingeniero Industrial con maestrías en Seguridad y Salud en el Trabajo y Risk Management, y 18 años de experiencia en riesgos y seguros, especializado en minería y contratistas mineros. Es miembro del Colegio de Ingenieros del Perú y del Instituto de Ingenieros de Minas del Perú, además de desempeñarse como docente y ponente en foros especializados sobre gestión de riesgos y seguros.",
+    topic: "«Gestión estratégica de riesgos en contratos de servicios mineros»",
+    img: speakerImages["Diego Adolfo Romaní Vento.jpeg"],
+  },
+  {
+    name: "Carolina Margarita Alarcón Granda",
+    role: "Ingeniera Industrial con más de 15 años de experiencia en gestión de proyectos tecnológicos, optimización de procesos y análisis funcional en el sector microfinanciero. Especialista en el diseño de soluciones orientadas a la rentabilidad, la mitigación de riesgos y el cumplimiento normativo, ha liderado equipos multidisciplinarios enfocados en la generación de valor y la mejora continua.",
+    topic: "«El puente invisible: La ingenieria industrial conectando personas, procesos y tecnologia»",
+    img: speakerImages["Carolina Margarita Alarcón Granda.jpg"],
+  },
+  {
+    name: "Carla Silva Santisteban Vásquez",
+    role: "Experiencia en el área administrativa, así como en el posicionamiento estratégico de marcas personales y corporativas en LinkedIn como cofundadora de ProLinkIn. Además, es especialista en la transformación de canales de comunicación empresarial mediante pódcast corporativos y branded podcasts, y ha presentado artículos académicos en universidades internacionales como la Universidad de Medellín y la Universidade Presbiteriana Mackenzie.",
+    topic: "«Potenciar el futuro profesional con tu marca personal en LinkedIn»",
+    img: speakerImages["Carla Silva Santisteban Vásquez.png"],
+  },
+  {
+    name: "Ahmad Daniel Hussen Jimenez",
+    role: "Ingeniero Industrial especializado en analítica de datos e inteligencia artificial aplicada a los negocios. Ha participado en proyectos de pronóstico de la demanda y optimización para la mejora de la toma de decisiones, y obtuvo el primer lugar en el CLEIN 2024 (Logística 4.0). Su enfoque combina la aplicación práctica de datos con la generación de soluciones estratégicas para las organizaciones.",
+    topic: "«Anticiparse o reaccionar: el reto de decidir con datos»",
+    img: speakerImages["Ahmad Daniel Hussen Jimenez.jpeg"],
+  },
+  {
+    name: "Lorena Patricia Acle Saldias",
+    role: "Economista, CEO de People180 y Master Coach Organizacional certificada por la ICF, con más de 20 años de experiencia en liderazgo, transformación organizacional y gestión del talento. Ha ocupado cargos ejecutivos en empresas multinacionales como IBM y Codelco, y es reconocida por su trabajo en el desarrollo de equipos de alto desempeño y liderazgo auténtico. Ha sido distinguida entre las 100 Mujeres Inspiradoras de la Minería (WIM100 2024) y las 50 Mujeres Líderes de América Minera 2026.",
+    topic: "«Cómo formar, motivar y dirigir equipos que generan resultados»",
+    img: speakerImages["Lorena Patricia Acle Saldias.jpg"],
+  },
+  {
+    name: "Martin Patricio Quintanilla Rodriguez",
+    role: "Doctorando en Ciencias Sociales y Maestro en Administración de Negocios, con una amplia trayectoria académica y profesional en gestión empresarial, competitividad e innovación. Actualmente es Coordinador del Centro de Competitividad e Innovación Empresarial (CCIPE), Director Administrativo de Ovis Consulting y docente universitario de pregrado y posgrado en diversas instituciones. Su experiencia incluye cargos directivos en educación superior y el sector empresarial, con especialización en emprendimiento, comercio exterior y administración de negocios.",
+    topic: "«Taller de Supply Chain»",
+    img: speakerImages["Martin Patricio Quintanilla Rodriguez.jpg"],
   },
 ];
 
@@ -337,9 +381,12 @@ function Cell({ theme, style, children, activeCell, cellId, onCellClick }: CellP
 /* ─── 3-D Speaker Carousel ───────────────────────── */
 function SpeakersCarousel() {
   const [current, setCurrent] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const total = ponentes.length;
   const dragStartX = useRef<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+
+  const selectedSpeaker = selectedIndex !== null ? ponentes[selectedIndex] : undefined;
 
   const goTo = useCallback((idx: number) => {
     setCurrent(((idx % total) + total) % total);
@@ -409,16 +456,21 @@ function SpeakersCarousel() {
                     ? "0 0 40px oklch(0.50 0.30 305 / 0.5), 0 20px 60px rgba(0,0,0,0.5)"
                     : "0 10px 30px rgba(0,0,0,0.4)",
                 }}
-                onClick={() => goTo(i)}
+                onClick={() => {
+                  goTo(i);
+                  setSelectedIndex(i);
+                }}
               >
-                <img src={p.img} alt={p.name} loading="lazy" />
-                <div className="card-info">
-                  <h3>{p.name}</h3>
-                  <p className="text-[10px] leading-snug text-purple-200/90">{p.role}</p>
-                  <div className="mt-3 rounded-xl border border-purple-400/20 bg-white/10 px-3 py-2">
-                    <p className="text-[10px] uppercase tracking-[0.24em] text-purple-200/80">Tema</p>
-                    <p className="mt-1 text-sm font-semibold leading-snug text-amber-100">{p.topic}</p>
-                  </div>
+                <div className="speaker-card-image">
+                  <img
+                    src={p.img}
+                    alt={p.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="card-info text-center">
+                  <p className="text-sm font-semibold uppercase tracking-[0.24em] text-purple-200/90">"{p.topic}"</p>
+                  <h3 className="mt-4 text-xl font-bold text-white">{p.name}</h3>
                 </div>
                 {offset === 0 && (
                   <div
@@ -440,6 +492,49 @@ function SpeakersCarousel() {
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
+
+      <Dialog open={selectedIndex !== null} onOpenChange={(open) => {
+        if (!open) setSelectedIndex(null);
+      }}>
+        <DialogContent className="max-w-3xl">
+          {selectedSpeaker && (
+            <div className="grid gap-6 md:grid-cols-[320px_minmax(0,1fr)]">
+              <div className="space-y-4 rounded-3xl border border-white/10 bg-black/70 p-4">
+                <div className="overflow-hidden rounded-3xl bg-slate-950">
+                  <img
+                    src={selectedSpeaker.img}
+                    alt={selectedSpeaker.name}
+                    className="h-72 w-full object-cover"
+                  />
+                </div>
+                <div className="space-y-3">
+                  <DialogTitle className="text-2xl font-bold tracking-tight text-white">{selectedSpeaker.name}</DialogTitle>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.24em] text-purple-200/80">Tema</p>
+                    <p className="text-base font-semibold text-amber-100">{selectedSpeaker.topic}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-6 rounded-3xl border border-white/10 bg-black/70 p-6">
+                <div className="space-y-3">
+                  <p className="text-xs uppercase tracking-[0.24em] text-purple-200/80">Perfil</p>
+                  <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
+                    {selectedSpeaker.role}
+                  </DialogDescription>
+                </div>
+                <DialogFooter className="justify-end">
+                  <DialogClose asChild>
+                    <button className="rounded-full bg-white/10 px-5 py-2 text-sm font-semibold transition hover:bg-white/20">
+                      Cerrar
+                    </button>
+                  </DialogClose>
+                </DialogFooter>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
 
       <div className="carousel-dots">
         {ponentes.map((_, i) => (
