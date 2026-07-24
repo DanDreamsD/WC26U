@@ -77,7 +77,7 @@ export function SiteLayout() {
       },
       { threshold: 0.1 }
     );
-
+    
     observer.observe(target);
     window.addEventListener("scroll", updateVisibility, { passive: true });
 

@@ -40,77 +40,92 @@ const logosAlianzas = Object.entries(
 ).map(([, logo]) => logo as string);
 
 const horas = [
-  "08:30 - 09:30", "09:30 - 09:45", "09:45 - 10:00", "10:00 - 10:45",
-  "10:45 - 11:45", "11:45 - 12:30", "12:30 - 14:00", "14:00 - 14:30",
-  "14:30 - 15:15", "15:15 - 15:30", "15:45 - 16:15", "16:15 - 17:45",
-  "17:45 - 18:00", "18:00 - 18:30",
+  "08:30 - 09:15",
+  "09:15 - 09:45",
+  "09:45 - 10:00",
+  "10:00 - 10:45",
+  "10:45 - 11:00",
+  "11:00 - 11:45",
+  "11:45 - 12:30",
+  "12:30 - 14:00",
+  "14:00 - 14:30",
+  "14:30 - 15:15",
+  "15:15 - 15:30",
+  "15:30 - 15:45",
+  "15:45 - 16:15",
+  "16:15 - 17:00",
+  "17:00 - 17:45",
+  "17:45 - 18:30",
 ];
 
 const scheduleBlocks = [
   {
     day: "Lunes",
     column: 2,
+    theme: "Empleabilidad y Futuro Profesional",
     items: [
       { label: "Recepción y networking", row: 1, theme: "accent" as const },
       { label: "Número musical", row: 2, theme: "deep" as const },
       { label: "Inauguración", row: 3, theme: "inauguracion" as const },
       { label: "Ponencia", row: 4, theme: "deep" as const },
-      { label: "Taller Liderazgo", row: 5, theme: "deep" as const },
-      { label: "Meet & Greet", row: 6, theme: "accent" as const },
-      { label: "Almuerzo libre", row: 7, theme: "deep" as const },
-      { label: "Ponencia", row: 9, theme: "deep" as const },
-      { label: "Contingencia", row: 10, theme: "deep" as const },
-      { label: "Ponencia", row: 11, theme: "deep" as const },
-      { label: "Noche cultural", row: 12, span: 2, theme: "noche-cultural" as const },
+      { label: "Taller Liderazgo", row: 5, span: 2, theme: "deep" as const },
+      { label: "Meet & Greet", row: 7, theme: "accent" as const },
+      { label: "Almuerzo libre", row: 8, theme: "deep" as const },
+      { label: "Ponencia", row: 10, theme: "deep" as const },
+      { label: "Contingencia", row: 11, theme: "deep" as const },
+      { label: "Ponencia", row: 12, span: 2, theme: "deep" as const },
+      { label: "Noche cultural", row: 14, span: 2, theme: "noche-cultural" as const },
     ],
   },
   {
     day: "Martes",
     column: 3,
+    theme: "Liderazgo Estratégico y Desarrollo Profesional",
     items: [
-      { label: "Visita Técnica", row: 5, span: 2, theme: "accent" as const },
-      { label: "Almuerzo libre", row: 7, theme: "deep" as const },
-      { label: "Talk Experience", row: 9, theme: "deep" as const },
-      { label: "Contingencia", row: 10, theme: "deep" as const },
-      { label: "Ponencia", row: 11, theme: "deep" as const },
-      { label: "Feria de voluntariados", row: 12, span: 2, theme: "feria-voluntarios" as const },
-      { label: "Ponencia", row: 14, theme: "deep" as const },
+      { label: "Visita Técnica", row: 1, span: 7, theme: "accent" as const },
+      { label: "Almuerzo libre", row: 8, theme: "deep" as const },
+      { label: "Talk Experience", row: 10, theme: "deep" as const },
+      { label: "Contingencia", row: 11, theme: "deep" as const },
+      { label: "Ponencia", row: 12, span: 2, theme: "deep" as const },
+      { label: "Feria de voluntariados", row: 14, span: 2, theme: "feria-voluntarios" as const },
+      { label: "Meet & Greet", row: 16, theme: "accent" as const },
     ],
   },
   {
     day: "Miércoles",
     column: 4,
+    theme: "Logística Inteligente y Supply Chain",
     items: [
-      { label: "Visita Técnica", row: 5, span: 2, theme: "accent" as const },
-      { label: "Almuerzo libre", row: 7, theme: "deep" as const },
-      { label: "Feria laboral", row: 8, span: 3, theme: "feria-laboral" as const },
-      { label: "Taller Logística Inteligente", row: 11, theme: "deep" as const },
-      { label: "Ponencia", row: 12, theme: "deep" as const },
-      { label: "Coffee Break", row: 13, theme: "coffee" as const },
+      { label: "Visita Técnica", row: 1, span: 7, theme: "accent" as const },
+      { label: "Almuerzo libre", row: 8, theme: "deep" as const },
+      { label: "Feria laboral y Hub de innovación", row: 9, span: 5, theme: "feria-laboral" as const },
+      { label: "Taller Logística Inteligente", row: 14, theme: "deep" as const },
+      { label: "Ponencia", row: 15, theme: "deep" as const },
+      { label: "Coffee Break", row: 16, theme: "coffee" as const },
     ],
   },
   {
     day: "Jueves",
     column: 5,
+    theme: "Innovación Empresarial y Metodologías Ágiles",
     items: [
-      { label: "Visita Técnica", row: 5, span: 2, theme: "accent" as const },
-      { label: "Hub de Innovación Aplicada", row: 9, span: 2, theme: "hub-innovacion" as const },
-      { label: "Meet & Greet", row: 12, theme: "accent" as const },
-      { label: "Ponencia", row: 13, theme: "deep" as const },
+      { label: "Visita Técnica", row: 1, span: 7, theme: "accent" as const },
+      { label: "Ponencia Virtual", row: 11, span: 5, theme: "deep" as const },
     ],
   },
   {
     day: "Viernes",
     column: 6,
+    theme: "Innovación Empresarial y Metodologías Ágiles",
     items: [
-      { label: "Recepción", row: 2, theme: "accent" as const },
-      { label: "Ponencia", row: 3, theme: "deep" as const },
-      { label: "Contingencia", row: 4, theme: "deep" as const },
-      { label: "Conversatorio", row: 5, span: 2, theme: "deep" as const },
-      { label: "Buffet · Fotos", row: 8, theme: "deep" as const },
-      { label: "Taller Innovación", row: 9, theme: "deep" as const },
-      { label: "Cierre", row: 11, theme: "deep" as const },
-      { label: "Concierto", row: 12, theme: "concierto" as const },
+      { label: "Recepción", row: 2, span: 2, theme: "accent" as const },
+      { label: "Ponencia", row: 4, theme: "deep" as const },
+      { label: "Contingencia", row: 5, theme: "deep" as const },
+      { label: "Conversatorio", row: 6, span: 2, theme: "deep" as const },
+      { label: "Buffet y Fotos", row: 8, span: 2, theme: "deep" as const },
+      { label: "Taller Innovación", row: 10, span: 3, theme: "deep" as const },
+      { label: "Cierre", row: 13, theme: "deep" as const },
+      { label: "Concierto", row: 14, theme: "concierto" as const },
     ],
   },
 ];
@@ -594,7 +609,6 @@ export function ProgramPage() {
         </div>
       </section>
 
-      {/* CRONOGRAMA - COMENTADO PARA HABILITARLO DESPUÉS
       <section className="py-12 px-4 md:px-6">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-4xl font-bold mb-10 text-center tracking-wide">
@@ -602,7 +616,21 @@ export function ProgramPage() {
           </h2>
 
           <div className="w-full overflow-x-auto rounded-2xl border border-white/5 bg-black/20 p-4 backdrop-blur-md">
-            {/* Headers *//*}
+            {/* Headers */}
+            <div className="grid grid-cols-6 gap-[3px] min-w-[900px] mb-1 text-center font-semibold">
+              <div className="schedule-cell type-accent bg-[#240046] p-2 rounded-lg border border-[#3c096c]/30 text-purple-200 text-xs">
+                Tema del día
+              </div>
+              {scheduleBlocks.map((block) => (
+                <div
+                  key={block.day}
+                  className="schedule-cell type-accent bg-[#240046] p-2 rounded-lg border border-[#3c096c]/30 text-purple-200 text-xs"
+                >
+                  {block.theme}
+                </div>
+              ))}
+            </div>
+
             <div className="grid grid-cols-6 gap-[3px] min-w-[900px] mb-1 text-center font-bold">
               {["Hora", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"].map((d) => (
                 <div
@@ -614,8 +642,8 @@ export function ProgramPage() {
               ))}
             </div>
 
-            {/* Body *//*}
-            <div className="grid-schedule grid grid-cols-6 gap-[3px] min-w-[900px] grid-rows-[repeat(14,minmax(36px,auto))]">
+            {/* Body */}
+            <div className="grid-schedule grid grid-cols-6 gap-[3px] min-w-[900px] grid-rows-[repeat(16,minmax(36px,auto))]">
               {horas.map((hora, idx) => (
                 <Cell key={idx} theme="time" style={{ gridColumn: 1, gridRow: idx + 1 }} {...cellProps(`time-${idx}`)}>
                   {hora}
@@ -641,7 +669,6 @@ export function ProgramPage() {
           </div>
         </div>
       </section>
-      */}
 
 
       {/* PONENTES 3D */}
