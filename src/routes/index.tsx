@@ -329,7 +329,7 @@ function HomePage() {
                 Asegura tu lugar en CEIISE 2026
               </h2>
               <p className="mx-auto mb-8 max-w-2xl text-base md:text-2xl font-semibold text-white/90">
-                Cupos limitados - Preventa 2
+                Cupos limitados - VENTA GENERAL
               </p>
               <a
                 href="#inscripciones"
