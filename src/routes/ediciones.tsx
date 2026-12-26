@@ -199,10 +199,10 @@ export function PastPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                {recapHighlights.map((highlight) => (
+                {recapHighlights.map((highlight, index) => (
                   <div
                     key={highlight.label}
-                    className="fx-card fx-tilt rounded-2xl border border-border/60 bg-secondary/40 p-5 text-center"
+                    className={`${index === 0 ? "col-span-2" : ""} fx-card fx-tilt rounded-2xl border border-border/60 bg-secondary/40 p-5 text-center`}
                   >
                     <div className="mb-1 font-display text-3xl font-black gradient-text md:text-4xl">
                       <CountUp value={highlight.value} />

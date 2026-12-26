@@ -15,6 +15,7 @@ export const nextEdition = {
 };
 
 export const recapHighlights = [
+  { value: "130", label: "Inscritos" },
   { value: "5", label: "Días de congreso" },
   { value: "10+", label: "Ponencias" },
   { value: "3", label: "Visitas técnicas" },
