@@ -10,8 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as ProgramaRouteImport } from './routes/programa'
-import { Route as InscripcionesRouteImport } from './routes/inscripciones'
 import { Route as EdicionesRouteImport } from './routes/ediciones'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as IndexRouteImport } from './routes/index'
@@ -19,16 +17,6 @@ import { Route as IndexRouteImport } from './routes/index'
 const SobreRoute = SobreRouteImport.update({
   id: '/sobre',
   path: '/sobre',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProgramaRoute = ProgramaRouteImport.update({
-  id: '/programa',
-  path: '/programa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InscripcionesRoute = InscripcionesRouteImport.update({
-  id: '/inscripciones',
-  path: '/inscripciones',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EdicionesRoute = EdicionesRouteImport.update({
@@ -51,16 +39,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/ediciones': typeof EdicionesRoute
-  '/inscripciones': typeof InscripcionesRoute
-  '/programa': typeof ProgramaRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/ediciones': typeof EdicionesRoute
-  '/inscripciones': typeof InscripcionesRoute
-  '/programa': typeof ProgramaRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRoutesById {
@@ -68,43 +52,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/ediciones': typeof EdicionesRoute
-  '/inscripciones': typeof InscripcionesRoute
-  '/programa': typeof ProgramaRoute
   '/sobre': typeof SobreRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/contacto'
-    | '/ediciones'
-    | '/inscripciones'
-    | '/programa'
-    | '/sobre'
+  fullPaths: '/' | '/contacto' | '/ediciones' | '/sobre'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/contacto'
-    | '/ediciones'
-    | '/inscripciones'
-    | '/programa'
-    | '/sobre'
-  id:
-    | '__root__'
-    | '/'
-    | '/contacto'
-    | '/ediciones'
-    | '/inscripciones'
-    | '/programa'
-    | '/sobre'
+  to: '/' | '/contacto' | '/ediciones' | '/sobre'
+  id: '__root__' | '/' | '/contacto' | '/ediciones' | '/sobre'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
   EdicionesRoute: typeof EdicionesRoute
-  InscripcionesRoute: typeof InscripcionesRoute
-  ProgramaRoute: typeof ProgramaRoute
   SobreRoute: typeof SobreRoute
 }
 
@@ -115,20 +76,6 @@ declare module '@tanstack/react-router' {
       path: '/sobre'
       fullPath: '/sobre'
       preLoaderRoute: typeof SobreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/programa': {
-      id: '/programa'
-      path: '/programa'
-      fullPath: '/programa'
-      preLoaderRoute: typeof ProgramaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inscripciones': {
-      id: '/inscripciones'
-      path: '/inscripciones'
-      fullPath: '/inscripciones'
-      preLoaderRoute: typeof InscripcionesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ediciones': {
@@ -159,8 +106,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
   EdicionesRoute: EdicionesRoute,
-  InscripcionesRoute: InscripcionesRoute,
-  ProgramaRoute: ProgramaRoute,
   SobreRoute: SobreRoute,
 }
 export const routeTree = rootRouteImport
