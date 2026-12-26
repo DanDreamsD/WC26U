@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown, Mail } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { SocialLinks } from "@/components/SocialLinks";
 import { site } from "@/data/site";
 
 export const Route = createFileRoute("/contacto")({
@@ -107,6 +108,7 @@ export function ContactPage() {
             >
               {site.email}
             </a>
+            <SocialLinks className="mt-3 justify-center" />
           </div>
         </div>
       </section>

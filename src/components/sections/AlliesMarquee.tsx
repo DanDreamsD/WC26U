@@ -1,12 +1,60 @@
-import { alianzas } from "@/lib/assets";
+import { alianzas, empresas, type LogoAsset } from "@/lib/assets";
 import { SectionHeading } from "./SectionHeading";
 
-/** Logos blancos que necesitan fondo oscuro para leerse. */
-const logosClaros = new Set(["ASME"]);
+/** Fondo propio de los logos que no se leen sobre blanco. El resto usa tarjeta blanca. */
+const fondos: Record<string, string> = {
+  ASME: "#3c0465",
+  mayugo: "#3c0465",
+  IDEA: "#002cc9",
+  "CEIS UNSA": "#121e2a",
+  FLIT: "linear-gradient(135deg, #fa3930, #dd0858 50%, #a701bb)",
+};
+
+function LogoRow({
+  logos,
+  repeat,
+  reverse = false,
+}: {
+  logos: LogoAsset[];
+  repeat: number;
+  reverse?: boolean;
+}) {
+  // Dos mitades idénticas: al avanzar una mitad exacta, el ciclo no se nota.
+  const half = Array.from({ length: repeat }, () => logos).flat();
+
+  return (
+    <div className="overflow-hidden py-3 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)] motion-reduce:overflow-x-auto">
+      <div className={`logo-track flex w-max ${reverse ? "[animation-direction:reverse]" : ""}`}>
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy > 0} className="flex shrink-0 gap-5 pr-5">
+            {half.map((logo, index) => {
+              const duplicate = copy > 0 || index >= logos.length;
+              return (
+                <li
+                  key={`${logo.name}-${index}`}
+                  aria-hidden={duplicate}
+                  className="logo-card fx-shine h-[106px] w-48 shrink-0 rounded-2xl [--shine:rgb(212_92_255/0.35)] md:h-[132px] md:w-60"
+                  style={{ background: fondos[logo.name] ?? "#ffffff" }}
+                >
+                  <img
+                    src={logo.logo}
+                    alt={duplicate ? "" : logo.name}
+                    width={480}
+                    height={264}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function AlliesMarquee() {
-  if (!alianzas.length) return null;
-
   return (
     <section className="overflow-hidden py-16">
       <div className="mx-auto max-w-7xl px-6">
@@ -19,30 +67,8 @@ export function AlliesMarquee() {
           }
         />
       </div>
-
-      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-        <div className="flex animate-slide-left gap-8 py-8">
-          {[...alianzas, ...alianzas].map((alianza, index) => (
-            <div
-              key={`${alianza.name}-${index}`}
-              className="alliance-item flex min-w-max flex-shrink-0 items-center gap-3 px-4"
-            >
-              <div
-                className={`flex h-16 w-28 shrink-0 items-center justify-center rounded-lg border border-border px-3 py-2 ${logosClaros.has(alianza.name) ? "bg-[#3c0465]" : "bg-white"}`}
-              >
-                <img
-                  src={alianza.logo}
-                  alt={alianza.name}
-                  className="max-h-10 w-auto object-contain"
-                />
-              </div>
-              <span className="alliance-text font-display text-sm font-semibold uppercase tracking-[0.25em] text-foreground/80">
-                {alianza.name.toUpperCase()}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <LogoRow logos={alianzas} repeat={2} />
+      <LogoRow logos={empresas} repeat={3} reverse />
     </section>
   );
 }

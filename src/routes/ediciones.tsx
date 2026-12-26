@@ -46,7 +46,7 @@ export const Route = createFileRoute("/ediciones")({
 });
 
 const stats = [
-  { value: "+200", label: "Asistentes" },
+  { value: "+200", label: "Inscritos" },
   { value: "12", label: "Empresas" },
   { value: "24", label: "Ponentes" },
   { value: "10", label: "Aliados institucionales" },
@@ -239,7 +239,7 @@ export function PastPage() {
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
-                className={`reveal reveal-zoom reveal-delay-${index + 1} fx-card fx-tilt glass-card rounded-2xl p-8 text-center`}
+                className={`reveal reveal-zoom reveal-delay-${index + 1} fx-card fx-tilt glass-card rounded-2xl px-3 py-8 md:p-8 text-center`}
               >
                 <div className="mb-2 font-display text-5xl font-black gradient-text md:text-6xl">
                   <CountUp value={stat.value} />

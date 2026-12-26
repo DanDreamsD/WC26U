@@ -1,5 +1,7 @@
+export type SocialNetwork = "Instagram" | "Facebook" | "LinkedIn";
+
 export interface SocialLink {
-  label: string;
+  label: SocialNetwork;
   href: string;
 }
 
@@ -8,5 +10,9 @@ export const site = {
   organizer: "IISE UNSA",
   university: "Universidad Nacional de San Agustín de Arequipa",
   email: "epii_iise618@unsa.edu.pe",
-  socials: [] as SocialLink[],
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/iise.unsa" },
+    { label: "Facebook", href: "https://www.facebook.com/iiseunsa" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/iise-unsa-618" },
+  ] as SocialLink[],
 };
