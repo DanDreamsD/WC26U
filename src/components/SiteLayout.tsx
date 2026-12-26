@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import iconLogo from "../assets/iconoceiiseweb.svg";
 import { site } from "@/data/site";
 import { usePointerGlow } from "@/hooks/usePointerGlow";
+import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { BrandPanel, Waves } from "./BrandPanel";
 import logoCeiise from "@/assets/marca/ceiise-blanco.webp";
@@ -154,6 +155,7 @@ export function SiteLayout() {
               >
                 {site.email}
               </a>
+              <SocialLinks className="mt-5" />
             </div>
           </div>
           <div className="relative border-t border-white/20 px-6 py-6 text-center text-xs text-muted-foreground">
