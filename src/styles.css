@@ -70,6 +70,7 @@
   --gradient-hero: linear-gradient(180deg, #3c0465 60%, #0d0016 100%);
   --gradient-brand: linear-gradient(90deg, #61007b 0%, #3c0465 100%);
   --gradient-text: linear-gradient(100deg, #61007b 42%, #d45cff 50%, #61007b 58%);
+  --gradient-mark: var(--gradient-text);
   --aurora: 0.07;
   --gradient-card: linear-gradient(rgb(255 255 255 / 0.94), rgb(255 255 255 / 0.94));
   --gradient-glow: radial-gradient(circle at 50% 0%, oklch(0.5 0.3 305 / 0.16), transparent 60%);
@@ -111,6 +112,7 @@
 
   /* Gradients & effects */
   --gradient-text: linear-gradient(100deg, #d45cff 42%, #ffffff 50%, #d45cff 58%);
+  --gradient-mark: linear-gradient(100deg, #ffffff 42%, #d45cff 50%, #ffffff 58%);
   --aurora: 0.24;
   --gradient-card: linear-gradient(180deg, rgb(60 4 101 / 0.92) 0%, rgb(26 2 44 / 0.92) 100%);
   --gradient-glow: radial-gradient(circle at 50% 0%, oklch(0.5 0.3 305 / 0.35), transparent 60%);
@@ -212,16 +214,41 @@
   box-shadow: var(--shadow-glow);
 }
 
-@keyframes slide-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-50% - 1rem));
+/* Logo del menú: silueta vectorial que toma los colores del tema */
+.brand-mark {
+  display: block;
+  height: 2.25rem;
+  aspect-ratio: 1100 / 264;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  background: var(--gradient-mark) 100% 0 / 300% 100%;
+  animation: text-sheen 6s ease-in-out infinite;
+  transition: scale 0.3s ease;
+}
+.brand-mark:hover {
+  scale: 1.05;
+}
+
+@keyframes logo-track {
+  to {
+    transform: translateX(-50%);
   }
 }
-.animate-slide-left {
-  animation: slide-left 30s linear infinite;
+.logo-track {
+  animation: logo-track 70s linear infinite;
+}
+.logo-track:hover {
+  animation-play-state: paused;
+}
+.logo-card {
+  border: 1px solid var(--glass-border);
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+.logo-card:hover {
+  translate: 0 -5px;
+  box-shadow: 0 10px 34px -6px var(--brand-bright);
 }
 
 @keyframes marquee {
@@ -235,19 +262,6 @@
 .animate-marquee {
   width: max-content;
   animation: marquee 18s linear infinite;
-}
-
-.alliance-item {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.alliance-text {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.alliance-item:hover .alliance-text {
-  color: var(--color-foreground);
-  transform: translateX(2px) scale(1.05);
 }
 
 /* ───────────────────────────────
@@ -381,7 +395,6 @@
 }
 
 .light-trail {
-  stroke-dasharray: 14 86;
   animation: trail 7s linear infinite;
 }
 @keyframes trail {
@@ -630,10 +643,6 @@
     transform: translateY(-8px);
     filter: drop-shadow(0 6px 12px var(--brand-bright));
   }
-}
-
-.animate-slide-left:hover {
-  animation-play-state: paused;
 }
 
 /* Ligado al desplazamiento, en los navegadores que lo permiten */

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import logo from "@/assets/marca/ceiise-blanco.webp";
+import logo from "@/assets/marca/ceiise-logo.svg";
 
 /** Límites de cada pieza dentro del logo (1100 × 276 px): [izquierda, derecha]. */
 const WIDTH = 1100;

@@ -1,4 +1,4 @@
-type LogoAsset = {
+export type LogoAsset = {
   name: string;
   logo: string;
 };
@@ -30,18 +30,16 @@ export const pastEditionPhotos = loadImages(
   }),
 );
 
-const allianceLogos = loadLogos(
-  import.meta.glob("../assets/logos/alianzas/*.{png,jpg,jpeg,svg}", {
+export const alianzas = loadLogos(
+  import.meta.glob("../assets/logos/web/alianzas/*.webp", {
     eager: true,
     import: "default",
   }),
 );
 
-const companyLogos = loadLogos(
-  import.meta.glob("../assets/logos/empresas/*.{png,jpg,jpeg,svg}", {
+export const empresas = loadLogos(
+  import.meta.glob("../assets/logos/web/empresas/*.webp", {
     eager: true,
     import: "default",
   }),
 );
-
-export const alianzas = [...allianceLogos, ...companyLogos];

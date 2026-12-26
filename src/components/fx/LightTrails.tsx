@@ -4,6 +4,16 @@ const trails = [
   "M-50 420 C 320 160, 460 520, 760 300 S 1100 40, 1300 210",
 ];
 
+/** Capas de cada destello: comparten la punta y se acortan, así la cola se desvanece. */
+const HEAD = 30;
+const layers = [
+  { length: 30, width: 1, opacity: 0.25, color: "#d45cff" },
+  { length: 22, width: 1.5, opacity: 0.4, color: "#d45cff" },
+  { length: 14, width: 2, opacity: 0.55, color: "#e9a8ff" },
+  { length: 6, width: 2, opacity: 0.95, color: "#ffffff" },
+  { length: 5, width: 9, opacity: 0.25, color: "#d45cff" },
+];
+
 /** Destellos que recorren líneas onduladas, siguiendo la línea gráfica. */
 export function LightTrails() {
   return (
@@ -15,16 +25,17 @@ export function LightTrails() {
     >
       {trails.map((d, i) => (
         <g key={d} fill="none" strokeLinecap="round">
-          <path d={d} stroke="#b100df" strokeOpacity="0.3" vectorEffect="non-scaling-stroke" />
-          {[7, 1.5].map((width) => (
+          <path d={d} stroke="#d45cff" strokeOpacity="0.35" vectorEffect="non-scaling-stroke" />
+          {layers.map(({ length, width, opacity, color }) => (
             <path
-              key={width}
+              key={length}
               d={d}
               pathLength={100}
               className="light-trail"
-              stroke={width > 2 ? "#d45cff" : "#ffffff"}
-              strokeOpacity={width > 2 ? 0.28 : 0.95}
+              stroke={color}
+              strokeOpacity={opacity}
               strokeWidth={width}
+              strokeDasharray={`0 ${HEAD - length} ${length} ${100 - HEAD}`}
               style={{ animationDelay: `${i * -2.3}s`, animationDuration: `${6 + i * 1.5}s` }}
             />
           ))}

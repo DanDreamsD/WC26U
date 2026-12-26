@@ -9,7 +9,7 @@ import { AlliesMarquee } from "@/components/sections/AlliesMarquee";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { edition2026Photos } from "@/lib/assets";
-import logo from "@/assets/marca/ceiise-blanco.webp";
+import logo from "@/assets/marca/ceiise-logo.svg";
 import { currentEdition } from "@/data/event";
 
 export const Route = createFileRoute("/")({

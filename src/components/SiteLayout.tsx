@@ -1,13 +1,13 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Menu, X } from "lucide-react";
-import iconLogo from "../assets/iconoceiiseweb.svg";
+import logoMarca from "@/assets/marca/ceiise-marca.svg";
 import { site } from "@/data/site";
 import { usePointerGlow } from "@/hooks/usePointerGlow";
 import { SocialLinks } from "./SocialLinks";
 import { ThemeToggle } from "./ThemeToggle";
 import { BrandPanel, Waves } from "./BrandPanel";
-import logoCeiise from "@/assets/marca/ceiise-blanco.webp";
+import logoCeiise from "@/assets/marca/ceiise-logo.svg";
 import logoIise from "@/assets/marca/iise-unsa-blanco.webp";
 
 const navItems = [
@@ -60,10 +60,12 @@ export function SiteLayout() {
 
         <div className="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2 font-display font-bold text-lg">
-              <img src={iconLogo} alt="CEIISE" className="h-8 w-8 rounded-lg object-cover" />
-              <span className="gradient-text">CEIISE</span>
-            </Link>
+            <Link
+              to="/"
+              aria-label="CEIISE, ir al inicio"
+              className="brand-mark"
+              style={{ "--logo": `url("${logoMarca}")` } as CSSProperties}
+            />
           </div>
 
           <nav className="hidden lg:flex items-center gap-1">
