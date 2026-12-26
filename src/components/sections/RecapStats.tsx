@@ -1,4 +1,5 @@
 import { recapHighlights } from "@/data/event";
+import { CountUp } from "@/components/fx/CountUp";
 import { SectionHeading } from "./SectionHeading";
 
 const delays = ["reveal-delay-1", "reveal-delay-2", "reveal-delay-3", "reveal-delay-4"] as const;
@@ -21,10 +22,10 @@ export function RecapStats() {
           {recapHighlights.map((highlight, index) => (
             <div
               key={highlight.label}
-              className={`reveal ${delays[index]} glass-card rounded-2xl p-6 text-center`}
+              className={`reveal reveal-zoom ${delays[index]} fx-card fx-tilt glass-card rounded-2xl p-6 text-center`}
             >
               <div className="mb-2 font-display text-4xl font-black gradient-text md:text-5xl">
-                {highlight.value}
+                <CountUp value={highlight.value} />
               </div>
               <div className="text-xs uppercase tracking-wider text-muted-foreground">
                 {highlight.label}

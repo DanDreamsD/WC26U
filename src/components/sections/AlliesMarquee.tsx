@@ -20,7 +20,7 @@ export function AlliesMarquee() {
         />
       </div>
 
-      <div className="relative overflow-hidden">
+      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
         <div className="flex animate-slide-left gap-8 py-8">
           {[...alianzas, ...alianzas].map((alianza, index) => (
             <div
@@ -42,8 +42,6 @@ export function AlliesMarquee() {
             </div>
           ))}
         </div>
-        <div className="absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-background via-background to-transparent" />
-        <div className="absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-background via-background to-transparent" />
       </div>
     </section>
   );

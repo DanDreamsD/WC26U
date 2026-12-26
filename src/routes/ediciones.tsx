@@ -19,6 +19,7 @@ import networking from "@/assets/networking.jpg";
 import visita_almacenes from "@/assets/VISITA_ALMACEN.jpg";
 import merch from "@/assets/MERCH.jpg";
 import grupal from "@/assets/GRUPAL.jpg";
+import { CountUp } from "@/components/fx/CountUp";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { GalleryGrid } from "@/components/sections/GalleryGrid";
 import { currentEdition, recapHighlights } from "@/data/event";
@@ -45,45 +46,11 @@ export const Route = createFileRoute("/ediciones")({
 });
 
 const stats = [
-  { value: 200, prefix: "+", label: "Asistentes" },
-  { value: 12, label: "Empresas" },
-  { value: 24, label: "Ponentes" },
-  { value: 10, label: "Aliados institucionales" },
+  { value: "+200", label: "Asistentes" },
+  { value: "12", label: "Empresas" },
+  { value: "24", label: "Ponentes" },
+  { value: "10", label: "Aliados institucionales" },
 ];
-
-/* ─── Animated counter ──────────────────────────────── */
-function AnimatedNumber({
-  value,
-  prefix = "",
-  duration = 1400,
-  isActive = false,
-}: {
-  value: number;
-  prefix?: string;
-  duration?: number;
-  isActive?: boolean;
-}) {
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    if (!isActive) {
-      setDisplayValue(0);
-      return;
-    }
-    let frame = 0;
-    let startTime: number | null = null;
-    const step = (ts: number) => {
-      if (startTime === null) startTime = ts;
-      const progress = Math.min((ts - startTime) / duration, 1);
-      setDisplayValue(Math.floor(value * (1 - Math.pow(1 - progress, 3))));
-      if (progress < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [value, duration, isActive]);
-
-  return <>{`${prefix}${displayValue}`}</>;
-}
 
 /* ─── Photo Carousel ────────────────────────────────── */
 function GalleryCarousel({ photos }: { photos: string[] }) {
@@ -192,25 +159,6 @@ function GalleryCarousel({ photos }: { photos: string[] }) {
 /* ─── Page ──────────────────────────────────────────── */
 export function PastPage() {
   const pageRef = useScrollReveal();
-  const [isStatsVisible, setIsStatsVisible] = useState(false);
-  const statsSectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const node = statsSectionRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsStatsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div ref={pageRef}>
       {/* HERO */}
@@ -254,10 +202,10 @@ export function PastPage() {
                 {recapHighlights.map((highlight) => (
                   <div
                     key={highlight.label}
-                    className="rounded-2xl border border-border/60 bg-secondary/40 p-5 text-center"
+                    className="fx-card fx-tilt rounded-2xl border border-border/60 bg-secondary/40 p-5 text-center"
                   >
                     <div className="mb-1 font-display text-3xl font-black gradient-text md:text-4xl">
-                      {highlight.value}
+                      <CountUp value={highlight.value} />
                     </div>
                     <div className="text-[10px] uppercase tracking-wider text-muted-foreground md:text-xs">
                       {highlight.label}
@@ -277,7 +225,7 @@ export function PastPage() {
       </section>
 
       {/* Stats 2025 */}
-      <section ref={statsSectionRef} className="py-12">
+      <section className="py-12">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="Edición 2025"
@@ -288,14 +236,13 @@ export function PastPage() {
             }
           />
           <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="glass-card rounded-2xl p-8 text-center">
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`reveal reveal-zoom reveal-delay-${index + 1} fx-card fx-tilt glass-card rounded-2xl p-8 text-center`}
+              >
                 <div className="mb-2 font-display text-5xl font-black gradient-text md:text-6xl">
-                  <AnimatedNumber
-                    value={stat.value}
-                    prefix={stat.prefix}
-                    isActive={isStatsVisible}
-                  />
+                  <CountUp value={stat.value} />
                 </div>
                 <div className="text-sm uppercase tracking-wider text-muted-foreground">
                   {stat.label}
@@ -309,11 +256,11 @@ export function PastPage() {
       {/* Edición 2025 info */}
       <section className="py-16">
         <div className="mx-auto grid max-w-6xl items-stretch gap-10 px-6 lg:grid-cols-2">
-          <div className="glass-card h-full overflow-hidden rounded-2xl p-0">
+          <div className="reveal reveal-left glass-card h-full overflow-hidden rounded-2xl p-0">
             <img
               src={auditorium}
               alt="Edición 2025"
-              className="h-full w-full object-cover"
+              className="fx-parallax h-full w-full object-cover"
               loading="lazy"
             />
           </div>
@@ -365,10 +312,10 @@ export function PastPage() {
                   title: "Talleres",
                   desc: "Talleres prácticos en herramientas tecnológicas",
                 },
-              ].map(({ icon: Icon, title, desc }) => (
+              ].map(({ icon: Icon, title, desc }, index) => (
                 <div
                   key={title}
-                  className="glass-card cursor-pointer rounded-2xl p-5 transition-transform hover:scale-105 glow"
+                  className={`reveal ${index % 2 ? "reveal-right" : ""} reveal-delay-${(index % 4) + 1} fx-card fx-tilt glass-card rounded-2xl p-5`}
                 >
                   <div className="flex items-start gap-3">
                     <Icon className="mt-0.5 h-6 w-6 shrink-0 text-brand-bright" />
@@ -415,11 +362,11 @@ export function PastPage() {
               { area: "sm2", src: visita_almacenes, alt: "Visita técnica" },
               { area: "sm3", src: merch, alt: "Merch" },
               { area: "sm4", src: auditorium, alt: "Auditorio" },
-            ].map(({ area, src, alt }) => (
+            ].map(({ area, src, alt }, index) => (
               <div
                 key={area}
                 style={{ gridArea: area }}
-                className={`group relative overflow-hidden ${area === "hero" || area === "sm2" || area === "tall2" ? "leaf-right" : "leaf-left"}`}
+                className={`reveal reveal-wipe reveal-delay-${(index % 4) + 1} fx-shine group relative overflow-hidden ${area === "hero" || area === "sm2" || area === "tall2" ? "leaf-right" : "leaf-left"}`}
               >
                 <img
                   src={src}

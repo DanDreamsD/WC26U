@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import iconLogo from "../assets/iconoceiiseweb.svg";
 import { site } from "@/data/site";
+import { usePointerGlow } from "@/hooks/usePointerGlow";
 import { ThemeToggle } from "./ThemeToggle";
 import { BrandPanel, Waves } from "./BrandPanel";
 import logoCeiise from "@/assets/marca/ceiise-blanco.webp";
@@ -22,6 +23,7 @@ const announcementMessages = [
 
 export function SiteLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  usePointerGlow();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -36,6 +38,7 @@ export function SiteLayout() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <div aria-hidden="true" className="aurora" />
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all ${
           scrolled ? "glass-card border-b" : "bg-transparent"
@@ -67,7 +70,8 @@ export function SiteLayout() {
               <a
                 key={item.to}
                 href={item.to}
-                className="px-3 py-2 rounded-md text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-colors"
+                aria-current={pathname === item.to ? "page" : undefined}
+                className="nav-link px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
               >
                 {item.label}
               </a>
@@ -78,7 +82,7 @@ export function SiteLayout() {
             <ThemeToggle />
             <a
               href="/ediciones"
-              className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full gradient-brand text-primary-foreground text-sm font-medium glow hover:scale-105 transition-transform"
+              className="fx-shine hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full gradient-brand text-primary-foreground text-sm font-medium glow hover:scale-105 transition-transform"
             >
               Ver memorias 2026
             </a>
@@ -115,6 +119,7 @@ export function SiteLayout() {
             </div>
           </div>
         )}
+        <div aria-hidden="true" className="scroll-progress" />
       </header>
 
       <main className="flex-1 pt-24 md:pt-28">

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import iisefoto from "@/assets/iisefoto.jpg";
 
 export const Route = createFileRoute("/sobre")({
@@ -21,11 +22,13 @@ export const Route = createFileRoute("/sobre")({
 });
 
 export function AboutPage() {
+  const pageRef = useScrollReveal();
+
   return (
-    <div>
+    <div ref={pageRef}>
       <section className="py-12">
         <div className="mx-auto max-w-5xl px-6 grid md:grid-cols-2 gap-6">
-          <div className="glass-card rounded-2xl p-8">
+          <div className="reveal reveal-left fx-card glass-card rounded-2xl p-8">
             <h2 className="text-3xl leading-none mb-4">Organizado por IISE UNSA</h2>
             <p className="text-muted-foreground leading-relaxed">
               El Instituto de Ingenieros Industriales y de Sistemas de la Universidad Nacional de
@@ -35,8 +38,12 @@ export function AboutPage() {
               profesionales.
             </p>
           </div>
-          <div className="leaf-right overflow-hidden">
-            <img src={iisefoto} alt="Equipo IISE" className="w-full h-full object-cover" />
+          <div className="reveal reveal-wipe reveal-delay-2 fx-shine leaf-right overflow-hidden">
+            <img
+              src={iisefoto}
+              alt="Equipo IISE"
+              className="fx-parallax w-full h-full object-cover"
+            />
           </div>
         </div>
       </section>

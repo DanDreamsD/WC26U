@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ChevronDown, Mail } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { site } from "@/data/site";
 
 export const Route = createFileRoute("/contacto")({
@@ -42,12 +43,13 @@ const faqs = [
 ];
 
 export function ContactPage() {
+  const pageRef = useScrollReveal();
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div>
+    <div ref={pageRef}>
       <section className="py-20">
-        <div className="mx-auto max-w-4xl px-6 text-center">
+        <div className="reveal mx-auto max-w-4xl px-6 text-center">
           <p className="mb-1 font-display text-xl font-black uppercase leading-none text-brand-bright md:text-3xl">
             Soporte
           </p>
@@ -65,9 +67,13 @@ export function ContactPage() {
             {faqs.map((faq, index) => {
               const open = openIdx === index;
               return (
-                <div key={faq.q} className="glass-card overflow-hidden rounded-2xl">
+                <div
+                  key={faq.q}
+                  className={`reveal reveal-delay-${index + 1} fx-card glass-card overflow-hidden rounded-2xl`}
+                >
                   <button
                     onClick={() => setOpenIdx(open ? null : index)}
+                    aria-expanded={open}
                     className="flex w-full items-center justify-between p-5 text-left"
                   >
                     <span className="font-medium">{faq.q}</span>
@@ -75,7 +81,14 @@ export function ContactPage() {
                       className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}
                     />
                   </button>
-                  {open && <div className="px-5 pb-5 text-sm text-muted-foreground">{faq.a}</div>}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+                    inert={!open}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-5 pb-5 text-sm text-muted-foreground">{faq.a}</p>
+                    </div>
+                  </div>
                 </div>
               );
             })}
@@ -85,8 +98,8 @@ export function ContactPage() {
 
       <section className="pb-20">
         <div className="mx-auto max-w-3xl px-6">
-          <div className="glass-card flex flex-col items-center gap-3 rounded-2xl p-8 text-center">
-            <Mail className="h-8 w-8 text-brand-bright" />
+          <div className="reveal reveal-zoom fx-card glass-card flex flex-col items-center gap-3 rounded-2xl p-8 text-center">
+            <Mail className="fx-float h-8 w-8 text-brand-bright" />
             <h2 className="text-2xl">Escríbenos</h2>
             <a
               href={`mailto:${site.email}`}

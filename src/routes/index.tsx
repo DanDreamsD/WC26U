@@ -41,7 +41,7 @@ function HomePage() {
     <div className="relative" ref={pageRef}>
       {!loaded && <LoadingScreen onDone={() => setLoaded(true)} />}
 
-      <HeroPostEvent />
+      <HeroPostEvent ready={loaded} />
       <RecapStats />
 
       <section id="galeria" className="scroll-mt-24 py-16">
@@ -61,7 +61,7 @@ function HomePage() {
           <div className="mt-10 text-center">
             <a
               href="/ediciones"
-              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 transition-colors hover:bg-secondary"
+              className="fx-shine inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 transition-colors hover:bg-secondary"
             >
               Explorar ediciones anteriores
             </a>

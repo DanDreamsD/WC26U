@@ -25,11 +25,11 @@ const delays = ["reveal-delay-1", "reveal-delay-2", "reveal-delay-3"] as const;
 export function Testimonials() {
   return (
     <section className="relative py-24">
-      <div className="absolute inset-0 -z-10 opacity-30">
+      <div className="absolute inset-0 -z-10 overflow-hidden opacity-30">
         <img
           src={auditorium}
           alt=""
-          className="h-full w-full object-cover"
+          className="fx-parallax h-full w-full object-cover"
           width={1280}
           height={800}
           loading="lazy"
@@ -51,9 +51,9 @@ export function Testimonials() {
           {testimonios.map((testimonio, index) => (
             <figure
               key={testimonio.name}
-              className={`reveal ${delays[index]} glass-card rounded-2xl p-6`}
+              className={`reveal ${["reveal-left", "", "reveal-right"][index]} ${delays[index]} fx-card glass-card rounded-2xl p-6`}
             >
-              <Quote className="mb-4 h-8 w-8 text-brand-bright" />
+              <Quote className="fx-float mb-4 h-8 w-8 text-brand-bright" />
               <blockquote className="mb-6 text-foreground/90">"{testimonio.text}"</blockquote>
               <figcaption>
                 <div className="font-semibold">{testimonio.name}</div>
