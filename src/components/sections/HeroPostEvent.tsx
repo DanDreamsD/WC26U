@@ -1,12 +1,11 @@
-import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import logo from "@/assets/marca/ceiise-blanco.webp";
 import auditorio from "@/assets/marca/auditorio.webp";
 import { BrandPanel, Waves } from "@/components/BrandPanel";
+import { LogoIntro } from "@/components/fx/LogoIntro";
 import { Sparks } from "@/components/fx/Sparks";
 import { currentEdition } from "@/data/event";
 
-export function HeroPostEvent({ ready }: { ready: boolean }) {
+export function HeroPostEvent() {
   return (
     <section>
       <BrandPanel className="grid lg:min-h-[calc(100svh-7rem)] lg:grid-cols-[1.1fr_1fr]">
@@ -14,26 +13,13 @@ export function HeroPostEvent({ ready }: { ready: boolean }) {
           <div className="orb -left-40 -top-40" />
           <Waves />
           <Sparks />
-          <div
-            className={`hero-in ${ready ? "is-ready" : ""} relative mx-auto flex w-full max-w-xl flex-col items-center text-center`}
-          >
+          <div className="hero-in relative mx-auto flex w-full max-w-xl flex-col items-center text-center">
             <p className="mb-3 font-display text-2xl uppercase md:text-3xl">
               <strong className="font-extrabold">VI</strong> edición
             </p>
             <h1 className="w-full">
-              <span className="relative mx-auto block max-w-lg">
-                <img
-                  src={logo}
-                  alt={`CEIISE ${currentEdition.year}: ${currentEdition.theme}`}
-                  className="w-full"
-                />
-                <span
-                  aria-hidden="true"
-                  className="logo-shine"
-                  style={{ "--logo": `url("${logo}")` } as CSSProperties}
-                />
-              </span>
-              <span className="mt-8 block text-3xl leading-tight md:text-4xl">
+              <LogoIntro alt={`CEIISE ${currentEdition.year}: ${currentEdition.theme}`} />
+              <span className="intro-title mt-8 block text-3xl leading-tight md:text-4xl">
                 Una edición <span className="gradient-text">para recordar</span>
               </span>
             </h1>
@@ -62,7 +48,7 @@ export function HeroPostEvent({ ready }: { ready: boolean }) {
           </div>
         </div>
 
-        <div className="relative min-h-72 overflow-hidden border-t-8 border-brand-mid lg:border-l-[14px] lg:border-t-0">
+        <div className="intro-photo relative min-h-72 overflow-hidden border-t-8 border-brand-mid lg:border-l-[14px] lg:border-t-0">
           <img
             src={auditorio}
             alt="Auditorio con asistentes durante una edición de CEIISE"

@@ -1,6 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { LoadingScreen } from "@/components/LoadingScreen";
 import { HeroPostEvent } from "@/components/sections/HeroPostEvent";
 import { RecapStats } from "@/components/sections/RecapStats";
 import { GalleryGrid } from "@/components/sections/GalleryGrid";
@@ -11,6 +9,7 @@ import { AlliesMarquee } from "@/components/sections/AlliesMarquee";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { edition2026Photos } from "@/lib/assets";
+import logo from "@/assets/marca/ceiise-blanco.webp";
 import { currentEdition } from "@/data/event";
 
 export const Route = createFileRoute("/")({
@@ -29,19 +28,17 @@ export const Route = createFileRoute("/")({
           "Gracias por vivir CEIISE 2026. Revive los mejores momentos y prepárate para la próxima edición.",
       },
     ],
+    links: [{ rel: "preload", as: "image", href: logo }],
   }),
   component: HomePage,
 });
 
 function HomePage() {
-  const [loaded, setLoaded] = useState(false);
   const pageRef = useScrollReveal();
 
   return (
     <div className="relative" ref={pageRef}>
-      {!loaded && <LoadingScreen onDone={() => setLoaded(true)} />}
-
-      <HeroPostEvent ready={loaded} />
+      <HeroPostEvent />
       <RecapStats />
 
       <section id="galeria" className="scroll-mt-24 py-16">
